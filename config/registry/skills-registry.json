@@ -1,0 +1,169 @@
+{
+  "registry_version": "1.0.0",
+  "skills": [
+    {
+      "name": "requirements-analysis",
+      "path": "skills/core/requirements-analysis.md",
+      "version": "1.0.0",
+      "type": "core",
+      "archetypes": ["web", "mobile", "desktop", "backend"],
+      "parameters": ["project_type", "complexity", "stakeholder_involvement"],
+      "status": "active",
+      "updated": "2025-04-01"
+    },
+    {
+      "name": "task-breakdown",
+      "path": "skills/core/task-breakdown.md",
+      "version": "1.0.0",
+      "type": "core",
+      "archetypes": ["agile", "waterfall", "kanban"],
+      "parameters": ["methodology", "timeboxing", "estimation_unit"],
+      "status": "active",
+      "updated": "2025-04-01"
+    },
+    {
+      "name": "design-spec",
+      "path": "skills/core/design-spec.md",
+      "version": "1.0.0",
+      "type": "core",
+      "archetypes": ["all"],
+      "parameters": ["detail_level", "audience"],
+      "status": "active",
+      "updated": "2025-04-01"
+    },
+    {
+      "name": "security-audit",
+      "path": "skills/core/security-audit.md",
+      "version": "1.0.0",
+      "type": "core",
+      "archetypes": ["all"],
+      "parameters": ["standard", "depth"],
+      "status": "active",
+      "updated": "2025-04-01"
+    },
+    {
+      "name": "project-tracking",
+      "path": "skills/core/project-tracking.md",
+      "version": "1.0.0",
+      "type": "core",
+      "archetypes": ["jira", "notion", "github"],
+      "parameters": ["tool", "action", "item_type", "project_context"],
+      "status": "active",
+      "updated": "2025-04-01"
+    },
+    {
+      "name": "generate-nodejs-api",
+      "path": "skills/nodejs/generate-api.md",
+      "version": "1.0.0",
+      "type": "technology",
+      "archetypes": ["nodejs", "express", "prisma"],
+      "parameters": ["resource", "methods", "middleware", "orm", "validation"],
+      "status": "active",
+      "updated": "2025-04-01"
+    },
+    {
+      "name": "generate-rails-api",
+      "path": "skills/rails/generate-api.md",
+      "version": "1.0.0",
+      "type": "technology",
+      "archetypes": ["rails", "ruby", "active_record"],
+      "parameters": ["resource", "version", "concerns", "orm", "serializer"],
+      "status": "active",
+      "updated": "2025-04-01"
+    },
+    {
+      "name": "database-design",
+      "path": "skills/database/design.md",
+      "version": "1.0.0",
+      "type": "specialized",
+      "archetypes": ["postgresql", "mysql", "mongodb"],
+      "parameters": ["db_type", "project_type", "normalization_level"],
+      "status": "active",
+      "updated": "2025-04-01"
+    },
+    {
+      "name": "performance-optimize",
+      "path": "skills/performance/optimize.md",
+      "version": "1.0.0",
+      "type": "specialized",
+      "archetects": ["frontend", "backend", "database", "infrastructure"],
+      "parameters": ["focus_area", "metrics_target"],
+      "status": "active",
+      "updated": "2025-04-01"
+    },
+    {
+      "name": "cicd-pipeline",
+      "path": "skills/cicd/pipeline.md",
+      "version": "1.0.0",
+      "type": "infrastructure",
+      "archetypes": ["github-actions", "gitlab-ci", "jenkins"],
+      "parameters": ["platform", "language", "test_types"],
+      "status": "active",
+      "updated": "2025-04-01"
+    },
+    {
+      "name": "kubernetes-manifests",
+      "path": "skills/containers/kubernetes.md",
+      "version": "1.0.0",
+      "type": "infrastructure",
+      "archetypes": ["kubernetes", "k8s"],
+      "parameters": ["namespace", "replicas", "port"],
+      "status": "active",
+      "updated": "2025-04-01"
+    },
+    {
+      "name": "observability-setup",
+      "path": "skills/observability/logging.md",
+      "version": "1.0.0",
+      "type": "infrastructure",
+      "archetypes": ["elk", "loki", "cloudwatch", "datadog"],
+      "parameters": ["stack", "metrics_enabled", "tracing_enabled"],
+      "status": "active",
+      "updated": "2025-04-01"
+    }
+  ],
+  "agents": [
+    {
+      "name": "project-manager",
+      "path": "agents/project-manager.json",
+      "version": "1.0.0",
+      "status": "active"
+    },
+    {
+      "name": "devops",
+      "path": "agents/devops.json",
+      "version": "1.0.0",
+      "status": "active"
+    },
+    {
+      "name": "graphic-designer",
+      "path": "agents/graphic-designer.json",
+      "version": "1.0.0",
+      "status": "active"
+    },
+    {
+      "name": "qa-tester",
+      "path": "agents/qa-tester.json",
+      "version": "1.0.0",
+      "status": "active"
+    },
+    {
+      "name": "security-engineer",
+      "path": "agents/security-engineer.json",
+      "version": "1.0.0",
+      "status": "active"
+    },
+    {
+      "name": "data-engineer",
+      "path": "agents/data-engineer.json",
+      "version": "1.0.0",
+      "status": "active"
+    },
+    {
+      "name": "sre",
+      "path": "agents/sre.json",
+      "version": "1.0.0",
+      "status": "active"
+    }
+  ]
+}

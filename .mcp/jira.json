@@ -1,0 +1,127 @@
+{
+  "name": "jira",
+  "description": "Jira integration for issue tracking and project management",
+  "version": "1.0.0",
+  "type": "mcp",
+  "tools": [
+    {
+      "name": "create_issue",
+      "description": "Create a new Jira issue",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string",
+            "description": "Jira project key (e.g., PROJ)"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Issue summary/title"
+          },
+          "description": {
+            "type": "string",
+            "description": "Detailed issue description"
+          },
+          "issue_type": {
+            "type": "string",
+            "description": "Type of issue (Task, Story, Bug, etc.)",
+            "enum": ["Task", "Story", "Bug", "Epic", "Sub-task"]
+          },
+          "priority": {
+            "type": "string",
+            "description": "Issue priority",
+            "enum": ["Highest", "High", "Medium", "Low", "Lowest"]
+          },
+          "assignee": {
+            "type": "string",
+            "description": "Assignee username or email"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Labels to apply to the issue"
+          }
+        },
+        "required": ["project_key", "summary", "issue_type"]
+      }
+    },
+    {
+      "name": "get_issue",
+      "description": "Retrieve a Jira issue by ID or key",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "issue_key": {
+            "type": "string",
+            "description": "Jira issue key (e.g., PROJ-123)"
+          }
+        },
+        "required": ["issue_key"]
+      }
+    },
+    {
+      "name": "update_issue",
+      "description": "Update an existing Jira issue",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "issue_key": {
+            "type": "string",
+            "description": "Jira issue key (e.g., PROJ-123)"
+          },
+          "fields": {
+            "type": "object",
+            "description": "Fields to update",
+            "properties": {
+              "summary": { "type": "string" },
+              "description": { "type": "string" },
+              "priority": { "type": "string" },
+              "assignee": { "type": "string" },
+              "labels": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "required": ["issue_key"]
+      }
+    },
+    {
+      "name": "search_issues",
+      "description": "Search for Jira issues using JQL",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jql": {
+            "type": "string",
+            "description": "Jira Query Language string"
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Maximum number of results to return",
+            "default": 50
+          }
+        },
+        "required": ["jql"]
+      }
+    },
+    {
+      "name": "add_comment",
+      "description": "Add a comment to a Jira issue",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "issue_key": {
+            "type": "string",
+            "description": "Jira issue key (e.g., PROJ-123)"
+          },
+          "comment": {
+            "type": "string",
+            "description": "Comment text to add"
+          }
+        },
+        "required": ["issue_key", "comment"]
+      }
+    }
+  ]
+}

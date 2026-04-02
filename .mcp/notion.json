@@ -1,0 +1,127 @@
+{
+  "name": "notion",
+  "description": "Notion integration for documentation and project tracking",
+  "version": "1.0.0",
+  "type": "mcp",
+  "tools": [
+    {
+      "name": "create_page",
+      "description": "Create a new Notion page",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parent_page_id": {
+            "type": "string",
+            "description": "ID of parent page or database"
+          },
+          "title": {
+            "type": "string",
+            "description": "Page title"
+          },
+          "content": {
+            "type": "string",
+            "description": "Page content in markdown format"
+          },
+          "properties": {
+            "type": "object",
+            "description": "Database properties (if creating in a database)",
+            "additionalProperties": true
+          }
+        },
+        "required": ["parent_page_id", "title"]
+      }
+    },
+    {
+      "name": "update_page",
+      "description": "Update an existing Notion page",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page_id": {
+            "type": "string",
+            "description": "Notion page ID"
+          },
+          "title": {
+            "type": "string",
+            "description": "New page title (optional)"
+          },
+          "content": {
+            "type": "string",
+            "description": "New page content in markdown format (optional)"
+          },
+          "properties": {
+            "type": "object",
+            "description": "Database properties to update (if in a database)",
+            "additionalProperties": true
+          }
+        },
+        "required": ["page_id"]
+      }
+    },
+    {
+      "name": "get_page",
+      "description": "Retrieve a Notion page by ID",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page_id": {
+            "type": "string",
+            "description": "Notion page ID"
+          }
+        },
+        "required": ["page_id"]
+      }
+    },
+    {
+      "name": "search_pages",
+      "description": "Search for Notion pages by title or content",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return",
+            "default": 10
+          }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "create_database",
+      "description": "Create a new Notion database",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parent_page_id": {
+            "type": "string",
+            "description": "ID of parent page"
+          },
+          "title": {
+            "type": "string",
+            "description": "Database title"
+          },
+          "properties": {
+            "type": "object",
+            "description": "Database schema definition",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "type": {
+                  "type": "string",
+                  "enum": ["title", "text", "number", "select", "multi_select", "date", "person", "file", "checkbox", "url", "email", "phone"]
+                }
+              }
+            }
+          }
+        },
+        "required": ["parent_page_id", "title"]
+      }
+    }
+  ]
+}

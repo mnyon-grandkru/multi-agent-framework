@@ -1,0 +1,194 @@
+{
+  "name": "github",
+  "description": "GitHub integration for issue tracking and project management",
+  "version": "1.0.0",
+  "type": "mcp",
+  "tools": [
+    {
+      "name": "create_issue",
+      "description": "Create a new GitHub issue",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner"
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name"
+          },
+          "title": {
+            "type": "string",
+            "description": "Issue title"
+          },
+          "body": {
+            "type": "string",
+            "description": "Issue description"
+          },
+          "assignees": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Assignee usernames"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Labels to apply to the issue"
+          },
+          "milestone": {
+            "type": "string",
+            "description": "Milestone title or number"
+          }
+        },
+        "required": ["owner", "repo", "title"]
+      }
+    },
+    {
+      "name": "get_issue",
+      "description": "Retrieve a GitHub issue by number",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner"
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name"
+          },
+          "issue_number": {
+            "type": "integer",
+            "description": "Issue number"
+          }
+        },
+        "required": ["owner", "repo", "issue_number"]
+      }
+    },
+    {
+      "name": "update_issue",
+      "description": "Update an existing GitHub issue",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner"
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name"
+          },
+          "issue_number": {
+            "type": "integer",
+            "description": "Issue number"
+          },
+          "title": {
+            "type": "string",
+            "description": "New issue title (optional)"
+          },
+          "body": {
+            "type": "string",
+            "description": "New issue description (optional)"
+          },
+          "assignees": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Assignee usernames (optional)"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Labels to apply to the issue (optional)"
+          },
+          "state": {
+            "type": "string",
+            "description": "Issue state (open or closed)",
+            "enum": ["open", "closed"]
+          }
+        },
+        "required": ["owner", "repo", "issue_number"]
+      }
+    },
+    {
+      "name": "list_issues",
+      "description": "List issues for a repository with optional filters",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner"
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name"
+          },
+          "state": {
+            "type": "string",
+            "description": "Issue state filter",
+            "enum": ["open", "closed", "all"],
+            "default": "open"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Filter by labels"
+          },
+          "assignee": {
+            "type": "string",
+            "description": "Filter by assignee"
+          },
+          "since": {
+            "type": "string",
+            "description": "Only issues updated after this date (ISO 8601)"
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "Number of issues per page",
+            "default": 30,
+            "maximum": 100
+          }
+        },
+        "required": ["owner", "repo"]
+      }
+    },
+    {
+      "name": "add_comment",
+      "description": "Add a comment to a GitHub issue",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner"
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name"
+          },
+          "issue_number": {
+            "type": "integer",
+            "description": "Issue number"
+          },
+          "body": {
+            "type": "string",
+            "description": "Comment text"
+          }
+        },
+        "required": ["owner", "repo", "issue_number", "body"]
+      }
+    }
+  ]
+}
